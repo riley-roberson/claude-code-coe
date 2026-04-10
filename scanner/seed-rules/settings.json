@@ -1,0 +1,24 @@
+[
+  {
+    "id": "set-001",
+    "name": "Settings should be valid JSON",
+    "description": "The settings.json file must be valid JSON.",
+    "targets": ["settings-json"],
+    "severity": "error",
+    "checkType": "json-field-present",
+    "params": { "field": "$root" },
+    "suggestion": "Ensure your settings.json file contains valid JSON.",
+    "enabled": true
+  },
+  {
+    "id": "set-004",
+    "name": "Settings should not contain secrets",
+    "description": "Settings files should not contain hardcoded API keys or tokens.",
+    "targets": ["settings-json"],
+    "severity": "error",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(sk-[a-zA-Z0-9]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36})" },
+    "suggestion": "Remove hardcoded secrets from settings.",
+    "enabled": true
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "skr-001",
+    "name": "Skill should have frontmatter",
+    "description": "Skill files should start with YAML frontmatter.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "pattern-present",
+    "params": { "pattern": "^---\\n" },
+    "suggestion": "Add YAML frontmatter at the top of the skill file.",
+    "enabled": true
+  },
+  {
+    "id": "skr-002",
+    "name": "Skill frontmatter should have name",
+    "description": "Skill frontmatter should include a 'name' field.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "frontmatter-field",
+    "params": { "field": "name" },
+    "suggestion": "Add a 'name' field to your skill frontmatter.",
+    "enabled": true
+  },
+  {
+    "id": "skr-004",
+    "name": "Skill should not be empty",
+    "description": "Skill files should have meaningful content.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "min-line-count",
+    "params": { "min": 5 },
+    "suggestion": "Add instructions to the skill body.",
+    "enabled": true
+  },
+  {
+    "id": "skr-008",
+    "name": "Skill should not contain secrets",
+    "description": "Skill files should not contain API keys, tokens, or passwords.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(sk-[a-zA-Z0-9]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36})" },
+    "suggestion": "Remove hardcoded secrets from skill files.",
+    "enabled": true
+  }
+]

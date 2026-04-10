@@ -1,0 +1,57 @@
+[
+  {
+    "id": "set-001",
+    "name": "Settings should be valid JSON",
+    "description": "The settings.json file must be valid JSON.",
+    "targets": ["settings-json"],
+    "severity": "error",
+    "checkType": "json-field-present",
+    "params": { "field": "$root" },
+    "suggestion": "Ensure your settings.json file contains valid JSON.",
+    "enabled": true
+  },
+  {
+    "id": "set-002",
+    "name": "Settings should define permissions",
+    "description": "Settings should include a permissions configuration.",
+    "targets": ["settings-json"],
+    "severity": "info",
+    "checkType": "json-field-present",
+    "params": { "field": "permissions" },
+    "suggestion": "Add a 'permissions' section to configure allowed and denied tools.",
+    "enabled": true
+  },
+  {
+    "id": "set-003",
+    "name": "Settings should not allow all Bash commands",
+    "description": "Avoid overly permissive Bash permissions that could be dangerous.",
+    "targets": ["settings-json"],
+    "severity": "warning",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "\"Bash\\(\\*\\)\"" },
+    "suggestion": "Avoid allowing all Bash commands. Specify allowed patterns like 'Bash(npm *)' instead.",
+    "enabled": true
+  },
+  {
+    "id": "set-004",
+    "name": "Settings should not contain secrets",
+    "description": "Settings files should not contain hardcoded API keys or tokens.",
+    "targets": ["settings-json"],
+    "severity": "error",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(sk-[a-zA-Z0-9]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36})" },
+    "suggestion": "Remove hardcoded secrets from settings. Use environment variables instead.",
+    "enabled": true
+  },
+  {
+    "id": "set-005",
+    "name": "MCP servers should have names",
+    "description": "Each MCP server configuration should have a descriptive name.",
+    "targets": ["settings-json"],
+    "severity": "info",
+    "checkType": "json-field-present",
+    "params": { "field": "mcpServers" },
+    "suggestion": "If using MCP servers, configure them in the 'mcpServers' section with descriptive names.",
+    "enabled": true
+  }
+]

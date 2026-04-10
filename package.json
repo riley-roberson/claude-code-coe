@@ -6,21 +6,31 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "scan": "tsx scanner/index.ts",
+    "scan:dry-run": "tsx scanner/index.ts --dry-run"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
     "next": "16.2.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@octokit/graphql": "^9.0.3",
+    "@octokit/rest": "^22.0.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/turndown": "^5.0.6",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
+    "linkedom": "^0.18.12",
     "tailwindcss": "^4",
+    "tsx": "^4.21.0",
+    "turndown": "^7.2.4",
     "typescript": "^5"
   }
 }

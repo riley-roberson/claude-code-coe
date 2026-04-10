@@ -1,0 +1,57 @@
+[
+  {
+    "id": "cmd-001",
+    "name": "CLAUDE.md should exist",
+    "description": "A CLAUDE.md file should be present to provide project context.",
+    "targets": ["claude-md"],
+    "severity": "error",
+    "checkType": "min-line-count",
+    "params": { "min": 1 },
+    "suggestion": "Create a CLAUDE.md file at your project root with project context, conventions, and key commands.",
+    "enabled": true
+  },
+  {
+    "id": "cmd-002",
+    "name": "CLAUDE.md should not be too long",
+    "description": "CLAUDE.md files over 200 lines waste context tokens on every interaction.",
+    "targets": ["claude-md"],
+    "severity": "warning",
+    "checkType": "max-line-count",
+    "params": { "max": 200 },
+    "suggestion": "Keep CLAUDE.md under 200 lines. Extract detailed guides into separate files and use @-imports.",
+    "enabled": true
+  },
+  {
+    "id": "cmd-003",
+    "name": "Should have a project overview section",
+    "description": "CLAUDE.md should include a section describing the project.",
+    "targets": ["claude-md"],
+    "severity": "warning",
+    "checkType": "section-present",
+    "params": { "patterns": ["## Overview", "## About", "## Project", "## Description", "# Overview", "# About"] },
+    "suggestion": "Add an overview section (## Overview or ## About) that briefly describes the project and tech stack.",
+    "enabled": true
+  },
+  {
+    "id": "cmd-004",
+    "name": "Should have a commands section",
+    "description": "CLAUDE.md should list key project commands.",
+    "targets": ["claude-md"],
+    "severity": "warning",
+    "checkType": "section-present",
+    "params": { "patterns": ["## Commands", "## Scripts", "## Quick Reference", "## Key Commands", "## Development"] },
+    "suggestion": "Add a ## Commands section listing key commands (build, test, lint, dev server).",
+    "enabled": true
+  },
+  {
+    "id": "cmd-009",
+    "name": "Should not contain code blocks with secrets",
+    "description": "CLAUDE.md should not contain hardcoded API keys, tokens, or passwords.",
+    "targets": ["claude-md"],
+    "severity": "error",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(sk-[a-zA-Z0-9]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36}|password\\s*[:=]\\s*[\"'][^\"']+[\"'])" },
+    "suggestion": "Remove hardcoded secrets from CLAUDE.md. Use environment variables instead.",
+    "enabled": true
+  }
+]

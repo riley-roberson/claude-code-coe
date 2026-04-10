@@ -1,0 +1,122 @@
+[
+  {
+    "id": "wf-001",
+    "title": "Use plan mode for complex tasks",
+    "description": "Enter plan mode before implementing large features to get user approval on the approach.",
+    "body": "For non-trivial tasks, use plan mode to:\n\n1. Explore the codebase and understand existing patterns\n2. Identify all files that need changes\n3. Design the implementation approach\n4. Present the plan for user approval\n5. Only then start implementing\n\nThis prevents wasted effort from misunderstandings and ensures alignment on the approach.",
+    "category": "workflows",
+    "tags": ["plan-mode", "planning", "complex-tasks"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 92
+  },
+  {
+    "id": "wf-002",
+    "title": "Commit early and often with descriptive messages",
+    "description": "Make small, focused commits rather than one large commit at the end.",
+    "body": "Break work into logical commits:\n\n1. Complete a discrete unit of work\n2. Verify it works (run tests, check build)\n3. Stage specific files (avoid `git add -A`)\n4. Write a descriptive commit message explaining *why*\n\nSmall commits make it easier to review changes, bisect bugs, and revert if needed.",
+    "category": "workflows",
+    "tags": ["git", "commits", "version-control"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 85
+  },
+  {
+    "id": "wf-003",
+    "title": "Run tests before committing",
+    "description": "Always verify tests pass before creating a commit to avoid breaking the build.",
+    "body": "Before committing, ensure:\n\n1. `npm test` passes (or your project's test command)\n2. `npm run build` succeeds\n3. `npm run lint` has no errors\n\nThis is especially important when Claude makes changes, as generated code may have subtle issues. Consider using hooks to automate this.",
+    "category": "workflows",
+    "tags": ["testing", "ci", "quality", "commits"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 88
+  },
+  {
+    "id": "wf-004",
+    "title": "Use the explore agent for deep codebase research",
+    "description": "Launch an Explore subagent for broad codebase understanding instead of manual searching.",
+    "body": "When you need to understand how something works across multiple files:\n\n```\nTask tool with subagent_type: 'Explore'\nprompt: 'How does authentication work in this codebase? Find all relevant files and explain the flow.'\n```\n\nThe Explore agent can search broadly without consuming your main context window with intermediate results.",
+    "category": "workflows",
+    "tags": ["explore", "research", "codebase-understanding"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 82
+  },
+  {
+    "id": "wf-005",
+    "title": "Review changes before pushing",
+    "description": "Always review git diff and status before pushing changes to a remote repository.",
+    "body": "Before pushing, review:\n\n1. `git status` - verify only intended files are staged\n2. `git diff --staged` - review the actual changes\n3. Check for sensitive data (API keys, passwords, tokens)\n4. Verify no large binary files are included\n5. Confirm you're on the correct branch\n\nPushing is hard to reverse, especially on shared branches.",
+    "category": "workflows",
+    "tags": ["git", "review", "push", "safety"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 84
+  },
+  {
+    "id": "wf-006",
+    "title": "Use TodoWrite for multi-step task tracking",
+    "description": "Create todo items to track progress on complex multi-step tasks.",
+    "body": "For complex tasks with 3+ steps, create a task list:\n\n1. Break the task into discrete, verifiable steps\n2. Create todo items for each step\n3. Mark items in-progress as you work on them\n4. Mark items complete when verified\n\nThis helps maintain focus, prevents skipped steps, and gives the user visibility into progress.",
+    "category": "workflows",
+    "tags": ["todo", "task-tracking", "organization"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 80
+  },
+  {
+    "id": "wf-007",
+    "title": "Create PRs with structured descriptions",
+    "description": "Use gh CLI to create pull requests with summary, test plan, and proper formatting.",
+    "body": "When creating PRs, include:\n\n```markdown\n## Summary\n- Brief bullet points of what changed and why\n\n## Test plan\n- [ ] Steps to verify the changes work\n- [ ] Edge cases checked\n```\n\nUse the `gh pr create` command with `--title` and `--body` flags. Keep the title under 70 characters.",
+    "category": "workflows",
+    "tags": ["pull-requests", "github", "documentation"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 82
+  },
+  {
+    "id": "wf-008",
+    "title": "Handle pre-commit hook failures correctly",
+    "description": "When a pre-commit hook fails, fix the issue and create a NEW commit instead of amending.",
+    "body": "When a pre-commit hook fails:\n\n1. The commit did NOT happen\n2. Fix the issue (lint errors, test failures, etc.)\n3. Re-stage the changes\n4. Create a **NEW** commit (not `--amend`)\n\nUsing `--amend` after a hook failure would modify the PREVIOUS commit, potentially destroying earlier work.",
+    "category": "workflows",
+    "tags": ["git", "hooks", "pre-commit", "safety"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 86
+  },
+  {
+    "id": "wf-009",
+    "title": "Use background tasks for long-running operations",
+    "description": "Run long-running commands in the background and check results later.",
+    "body": "For operations that take time (builds, test suites, installations):\n\n1. Use `run_in_background: true` on the Bash tool\n2. Continue working on other tasks\n3. Check the output later with TaskOutput\n\nThis maximizes productivity by not blocking on slow operations.",
+    "category": "workflows",
+    "tags": ["background-tasks", "async", "productivity"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 78
+  },
+  {
+    "id": "wf-010",
+    "title": "Investigate before taking destructive actions",
+    "description": "Always understand the current state before running destructive commands like force-push or reset.",
+    "body": "Before any destructive action:\n\n1. Check current state (`git status`, `git log`, `ls`)\n2. Understand what will be affected\n3. Confirm with the user if the action wasn't explicitly requested\n4. Consider if there's a non-destructive alternative\n\nActions like `git push --force`, `rm -rf`, `git reset --hard` can cause permanent data loss.",
+    "category": "workflows",
+    "tags": ["safety", "destructive-actions", "confirmation"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 90
+  }
+]

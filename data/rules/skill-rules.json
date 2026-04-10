@@ -1,0 +1,96 @@
+[
+  {
+    "id": "skr-001",
+    "name": "Skill should have frontmatter",
+    "description": "Skill files should start with YAML frontmatter containing metadata.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "pattern-present",
+    "params": { "pattern": "^---\\n" },
+    "suggestion": "Add YAML frontmatter at the top of the skill file with name, description, and allowed-tools.",
+    "example": "---\nname: my-skill\ndescription: Does something useful\nallowed-tools: [Bash, Read]\n---",
+    "derivedFrom": "skill-001",
+    "enabled": true
+  },
+  {
+    "id": "skr-002",
+    "name": "Skill frontmatter should have name",
+    "description": "Skill frontmatter should include a 'name' field.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "frontmatter-field",
+    "params": { "field": "name" },
+    "suggestion": "Add a 'name' field to your skill frontmatter.",
+    "derivedFrom": "skill-001",
+    "enabled": true
+  },
+  {
+    "id": "skr-003",
+    "name": "Skill frontmatter should have description",
+    "description": "Skill frontmatter should include a 'description' field.",
+    "targets": ["skill-md"],
+    "severity": "warning",
+    "checkType": "frontmatter-field",
+    "params": { "field": "description" },
+    "suggestion": "Add a 'description' field to your skill frontmatter explaining what the skill does.",
+    "derivedFrom": "skill-001",
+    "enabled": true
+  },
+  {
+    "id": "skr-004",
+    "name": "Skill should not be empty",
+    "description": "Skill files should have meaningful content beyond just frontmatter.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "min-line-count",
+    "params": { "min": 5 },
+    "suggestion": "Add instructions to the skill body explaining what Claude should do.",
+    "enabled": true
+  },
+  {
+    "id": "skr-005",
+    "name": "Skill should not be too long",
+    "description": "Skill files should be focused and concise.",
+    "targets": ["skill-md"],
+    "severity": "warning",
+    "checkType": "max-line-count",
+    "params": { "max": 100 },
+    "suggestion": "Keep skill files under 100 lines. Extract shared context into separate files and use @-imports.",
+    "enabled": true
+  },
+  {
+    "id": "skr-006",
+    "name": "Skill should use imperative language",
+    "description": "Skill instructions should use imperative verbs for clarity.",
+    "targets": ["skill-md"],
+    "severity": "info",
+    "checkType": "pattern-present",
+    "params": { "pattern": "^(\\d+\\.\\s+)?(Run|Read|Write|Create|Update|Delete|Check|Find|Search|Build|Test|Deploy|Install|Configure|Set|Add|Remove|Fix|Verify|Ensure)" },
+    "suggestion": "Use imperative language (Run, Read, Create, etc.) for clearer instructions.",
+    "derivedFrom": "skill-002",
+    "enabled": true
+  },
+  {
+    "id": "skr-007",
+    "name": "Skill should not hardcode absolute paths",
+    "description": "Skill files should not contain hardcoded absolute paths.",
+    "targets": ["skill-md"],
+    "severity": "warning",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(/Users/|/home/|C:\\\\Users\\\\|/var/|/opt/)" },
+    "suggestion": "Avoid hardcoded absolute paths. Use relative paths or instruct Claude to discover paths dynamically.",
+    "derivedFrom": "skill-009",
+    "enabled": true
+  },
+  {
+    "id": "skr-008",
+    "name": "Skill should not contain secrets",
+    "description": "Skill files should not contain API keys, tokens, or passwords.",
+    "targets": ["skill-md"],
+    "severity": "error",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(sk-[a-zA-Z0-9]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36}|password\\s*[:=]\\s*[\"'][^\"']+[\"'])" },
+    "suggestion": "Remove hardcoded secrets from skill files. Use environment variables instead.",
+    "enabled": true
+  }
+]

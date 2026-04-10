@@ -1,0 +1,122 @@
+[
+  {
+    "id": "skill-001",
+    "title": "Use frontmatter to declare skill metadata",
+    "description": "Every skill file should start with YAML frontmatter containing name, description, and allowed tools.",
+    "body": "Skill files (`.md` files in `.claude/skills/`) should begin with YAML frontmatter that declares metadata:\n\n```yaml\n---\nname: deploy\ndescription: Deploy the application to production\nallowed-tools: [Bash, Read, Glob]\n---\n```\n\nThis helps Claude understand what the skill does and constrains which tools it may use during execution.",
+    "category": "skills",
+    "tags": ["frontmatter", "metadata", "skill-files"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs", "url": "https://docs.anthropic.com/en/docs/claude-code" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 95
+  },
+  {
+    "id": "skill-002",
+    "title": "Keep skill instructions concise and imperative",
+    "description": "Write skill instructions as clear, step-by-step commands rather than verbose explanations.",
+    "body": "Skill file bodies should use imperative language:\n\n**Good:** \"Run `npm test` and fix any failures before committing.\"\n\n**Bad:** \"You might want to consider running the test suite, which could help identify potential issues that may need to be addressed.\"\n\nConcise instructions reduce token usage and improve Claude's adherence to the steps.",
+    "category": "skills",
+    "tags": ["writing-style", "instructions", "tokens"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 90
+  },
+  {
+    "id": "skill-003",
+    "title": "Scope allowed-tools to minimum needed",
+    "description": "Only grant the tools a skill actually requires to follow the principle of least privilege.",
+    "body": "In your skill frontmatter, list only the tools the skill needs. For a read-only analysis skill, don't include `Write` or `Edit`. For a deployment skill, you might need `Bash` but not `WebSearch`.\n\nThis prevents unintended side-effects and makes skill behavior more predictable.",
+    "category": "skills",
+    "tags": ["security", "allowed-tools", "least-privilege"],
+    "source": { "type": "manual", "name": "Security Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 88
+  },
+  {
+    "id": "skill-004",
+    "title": "Name skill files descriptively with kebab-case",
+    "description": "Use descriptive kebab-case filenames like `review-pr.md` or `run-tests.md` for skill files.",
+    "body": "Skill filenames become the slash-command name. Use kebab-case for readability:\n\n- `review-pr.md` → `/review-pr`\n- `run-tests.md` → `/run-tests`\n- `deploy-staging.md` → `/deploy-staging`\n\nAvoid spaces, underscores, or overly generic names like `do-thing.md`.",
+    "category": "skills",
+    "tags": ["naming", "conventions", "slash-commands"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 85
+  },
+  {
+    "id": "skill-005",
+    "title": "Include example usage in skill description",
+    "description": "Add a brief example showing how the skill is invoked and what it does.",
+    "body": "A good skill file includes a usage example so users know what to expect:\n\n```markdown\n## Usage\n`/deploy staging` - deploys current branch to the staging environment\n`/deploy production` - deploys main branch to production\n```\n\nThis also helps Claude understand the expected input format.",
+    "category": "skills",
+    "tags": ["documentation", "examples", "usage"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 82
+  },
+  {
+    "id": "skill-006",
+    "title": "Use $ARGUMENTS for dynamic skill inputs",
+    "description": "Reference $ARGUMENTS in skill body to capture user-provided arguments after the slash command.",
+    "body": "When a user invokes `/my-skill some args`, the text after the command name is available as `$ARGUMENTS`. Use this to make skills dynamic:\n\n```markdown\nSearch the codebase for the pattern provided in $ARGUMENTS and summarize all matches.\n```\n\nThis makes skills reusable across different inputs without needing separate skill files.",
+    "category": "skills",
+    "tags": ["arguments", "dynamic", "reusability"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 90
+  },
+  {
+    "id": "skill-007",
+    "title": "Test skills in isolation before sharing",
+    "description": "Validate that a skill works correctly in your project before adding it to shared team configurations.",
+    "body": "Before committing a skill to your team's shared `.claude/skills/` directory:\n\n1. Test it locally on representative inputs\n2. Verify it handles edge cases (empty input, large files, missing dependencies)\n3. Check that allowed-tools are sufficient but not overly broad\n4. Have a teammate review the instructions for clarity",
+    "category": "skills",
+    "tags": ["testing", "quality", "team"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 78
+  },
+  {
+    "id": "skill-008",
+    "title": "Structure complex skills with numbered steps",
+    "description": "For multi-step skills, use numbered instructions to ensure Claude follows the correct order.",
+    "body": "When a skill involves multiple sequential operations, use numbered steps:\n\n```markdown\n1. Read the current version from package.json\n2. Bump the patch version\n3. Update package.json with the new version\n4. Create a git tag with the version\n5. Push the tag to origin\n```\n\nThis prevents Claude from skipping steps or executing them out of order.",
+    "category": "skills",
+    "tags": ["structure", "multi-step", "ordering"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 85
+  },
+  {
+    "id": "skill-009",
+    "title": "Avoid hardcoding paths in skills",
+    "description": "Use relative paths or instruct Claude to discover paths dynamically instead of hardcoding absolute paths.",
+    "body": "Skills should be portable across environments. Instead of:\n\n```markdown\nRead the file at /Users/john/project/src/config.ts\n```\n\nUse:\n```markdown\nFind the main configuration file (usually src/config.ts or similar) and read it.\n```\n\nThis ensures the skill works regardless of the user's filesystem layout.",
+    "category": "skills",
+    "tags": ["portability", "paths", "cross-platform"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 80
+  },
+  {
+    "id": "skill-010",
+    "title": "Use @-imports to compose skills from shared context",
+    "description": "Reference shared context files with @-imports to keep skills DRY and consistent.",
+    "body": "If multiple skills need the same context (e.g., deployment configuration, coding standards), extract it into a shared file and import it:\n\n```markdown\n@../CONVENTIONS.md\n\nUsing the conventions above, review the code in $ARGUMENTS.\n```\n\nThis keeps individual skills focused while sharing common context.",
+    "category": "skills",
+    "tags": ["imports", "composition", "DRY"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 88
+  }
+]

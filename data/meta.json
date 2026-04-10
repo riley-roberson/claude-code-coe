@@ -1,0 +1,8 @@
+{
+  "lastScanTimestamp": "2025-05-01T00:00:00.000Z",
+  "sourceStats": {
+    "manual": { "fetched": 0, "extracted": 52 }
+  },
+  "totalPractices": 52,
+  "totalRules": 29
+}

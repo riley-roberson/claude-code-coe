@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tip-001",
+    "title": "Be specific in your prompts",
+    "description": "Give Claude specific, concrete instructions rather than vague requests.",
+    "body": "Instead of vague requests, be specific:\n\n**Vague:** \"Make the code better\"\n**Specific:** \"Refactor the `UserService` class to use dependency injection for the database connection\"\n\n**Vague:** \"Fix the bug\"\n**Specific:** \"The login form submits twice when clicking the button rapidly. Add debouncing to prevent duplicate submissions.\"\n\nSpecific prompts lead to better, more targeted results.",
+    "category": "tips",
+    "tags": ["prompting", "specificity", "communication"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 92
+  },
+  {
+    "id": "tip-002",
+    "title": "Use /compact to manage context length",
+    "description": "Run /compact periodically to compress conversation history and free up context window space.",
+    "body": "Long conversations can exhaust the context window. Use `/compact` to:\n\n- Compress earlier messages while preserving key information\n- Free up context space for new code and responses\n- Maintain conversation continuity\n\nDo this proactively before the context runs out, especially during large refactoring tasks.",
+    "category": "tips",
+    "tags": ["compact", "context-window", "performance"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 85
+  },
+  {
+    "id": "tip-003",
+    "title": "Provide context about your tech stack upfront",
+    "description": "Tell Claude about your tech stack at the start of a session if not in CLAUDE.md.",
+    "body": "If you don't have a CLAUDE.md, tell Claude your stack upfront:\n\n\"This is a Next.js 14 app with TypeScript, Prisma ORM, and PostgreSQL. We use Tailwind for styling and Vitest for tests.\"\n\nThis prevents Claude from guessing or suggesting incompatible approaches.",
+    "category": "tips",
+    "tags": ["context", "tech-stack", "onboarding"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 80
+  },
+  {
+    "id": "tip-004",
+    "title": "Let Claude read before editing",
+    "description": "Don't describe code to Claude - let it read the actual files for accurate understanding.",
+    "body": "Instead of describing your code, point Claude to the files:\n\n**Less effective:** \"I have a function that takes a user object and validates the email...\"\n**More effective:** \"Read `src/utils/validation.ts` and fix the email validation function.\"\n\nClaude reads code more accurately than it interprets human descriptions of code.",
+    "category": "tips",
+    "tags": ["reading", "files", "accuracy"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 87
+  },
+  {
+    "id": "tip-005",
+    "title": "Use Claude for code review",
+    "description": "Ask Claude to review code for bugs, security issues, and style violations.",
+    "body": "Claude is excellent at code review. Try prompts like:\n\n- \"Review this PR for bugs and security issues\"\n- \"What could go wrong with this error handling approach?\"\n- \"Does this code follow our project conventions?\"\n- \"Are there edge cases I'm not handling?\"\n\nClaude can catch issues that automated linters miss, like logical errors and race conditions.",
+    "category": "tips",
+    "tags": ["code-review", "quality", "bugs", "security"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 83
+  },
+  {
+    "id": "tip-006",
+    "title": "Use headless mode for CI/CD pipelines",
+    "description": "Claude Code can run in headless mode for automated tasks in CI/CD environments.",
+    "body": "Use Claude Code in CI/CD with the `-p` flag for non-interactive mode:\n\n```bash\nclaude -p \"Run the test suite and fix any failing tests\" --allowedTools Bash,Read,Edit\n```\n\nThis enables automated code fixes, PR reviews, and code generation as part of your pipeline.",
+    "category": "tips",
+    "tags": ["ci-cd", "automation", "headless"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 82
+  },
+  {
+    "id": "tip-007",
+    "title": "Start new sessions for unrelated tasks",
+    "description": "Begin a fresh conversation for each distinct task to keep context clean.",
+    "body": "Don't mix unrelated tasks in one session:\n\n- Each session accumulates context that may confuse later prompts\n- Starting fresh gives Claude a clean slate\n- Use CLAUDE.md for persistent context instead of relying on conversation history\n\nException: Related follow-up work benefits from shared session context.",
+    "category": "tips",
+    "tags": ["sessions", "context-management", "focus"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 78
+  },
+  {
+    "id": "tip-008",
+    "title": "Use screenshots for UI-related tasks",
+    "description": "Share screenshots when working on UI to give Claude visual context.",
+    "body": "Claude Code can read images. When working on UI tasks:\n\n1. Take a screenshot of the current state\n2. Share it with Claude (provide the file path)\n3. Describe what you want changed\n\nVisual context dramatically improves Claude's understanding of layout and styling tasks.",
+    "category": "tips",
+    "tags": ["screenshots", "ui", "visual-context"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 76
+  },
+  {
+    "id": "tip-009",
+    "title": "Leverage Claude's multi-file editing capability",
+    "description": "Claude can coordinate changes across many files simultaneously - use this for refactoring.",
+    "body": "Claude excels at coordinated multi-file changes:\n\n- Renaming a type and updating all references\n- Moving a component and updating all imports\n- Adding a new API endpoint with route, handler, types, and tests\n- Refactoring a shared utility and all its consumers\n\nDescribe the goal, and Claude will identify and update all affected files.",
+    "category": "tips",
+    "tags": ["multi-file", "refactoring", "coordination"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 85
+  },
+  {
+    "id": "tip-010",
+    "title": "Ask Claude to explain before changing",
+    "description": "When debugging, ask Claude to explain the issue before jumping to a fix.",
+    "body": "For debugging, a two-step approach works best:\n\n1. **First:** \"Read `src/api/handler.ts` and explain why the response might be null\"\n2. **Then:** \"Fix the null response issue using the approach you described\"\n\nThis ensures Claude understands the root cause before making changes, leading to better fixes.",
+    "category": "tips",
+    "tags": ["debugging", "explanation", "understanding"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 84
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tool-001",
+    "title": "Prefer dedicated tools over shell commands",
+    "description": "Use Read, Write, Edit, Glob, and Grep tools instead of cat, echo, sed, find, and grep in Bash.",
+    "body": "Claude Code provides dedicated tools that are safer and more auditable than shell equivalents:\n\n- **Read** instead of `cat`, `head`, `tail`\n- **Write** instead of `echo >` or heredocs\n- **Edit** instead of `sed` or `awk`\n- **Glob** instead of `find` or `ls`\n- **Grep** instead of `grep` or `rg`\n\nDedicated tools give better permission control and make it easier to review what Claude did.",
+    "category": "tools",
+    "tags": ["tools", "bash", "safety", "permissions"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 95
+  },
+  {
+    "id": "tool-002",
+    "title": "Use Task tool for parallel independent operations",
+    "description": "Launch multiple subagents in parallel when tasks don't depend on each other.",
+    "body": "The Task tool can launch specialized subagents. When you have independent operations (e.g., searching multiple locations, running tests while linting), launch them in parallel:\n\n- Use `subagent_type: 'Explore'` for codebase research\n- Use `subagent_type: 'Bash'` for command execution\n- Use `subagent_type: 'general-purpose'` for complex multi-step tasks\n\nParallel execution significantly reduces total wait time.",
+    "category": "tools",
+    "tags": ["task-tool", "parallel", "performance", "subagents"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 88
+  },
+  {
+    "id": "tool-003",
+    "title": "Use Edit for surgical changes, Write for new files",
+    "description": "Use the Edit tool for targeted modifications to existing files. Use Write only for creating new files.",
+    "body": "The Edit tool performs exact string replacements, which is safer than rewriting entire files:\n\n- **Edit**: When changing a specific function, fixing a bug, or updating a value\n- **Write**: When creating a brand new file\n\nUsing Edit preserves the rest of the file exactly as-is, reducing the risk of accidentally removing code.",
+    "category": "tools",
+    "tags": ["edit", "write", "safety", "file-operations"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 90
+  },
+  {
+    "id": "tool-004",
+    "title": "Always read a file before editing it",
+    "description": "Use the Read tool to understand file contents before making Edit changes.",
+    "body": "The Edit tool requires an exact string match for the `old_string` parameter. Always Read the file first to:\n\n1. Understand the current code structure\n2. Get the exact text you need to replace (including whitespace)\n3. Verify the change you want to make is appropriate\n\nEditing without reading first often leads to failed matches or incorrect changes.",
+    "category": "tools",
+    "tags": ["read", "edit", "workflow", "safety"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 92
+  },
+  {
+    "id": "tool-005",
+    "title": "Use Glob for file discovery, Grep for content search",
+    "description": "Use Glob to find files by name/pattern and Grep to search inside file contents.",
+    "body": "Choose the right search tool:\n\n- **Glob** (`**/*.tsx`): Find files by name pattern. Fast for locating specific file types.\n- **Grep** (`function handleSubmit`): Search file contents. Use for finding code definitions, imports, or usage.\n\nCombine them: Glob to narrow the file set, then Grep within those files for specific content.",
+    "category": "tools",
+    "tags": ["glob", "grep", "search", "discovery"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 85
+  },
+  {
+    "id": "tool-006",
+    "title": "Quote file paths with spaces in Bash commands",
+    "description": "Always wrap file paths containing spaces in double quotes when using the Bash tool.",
+    "body": "File paths with spaces must be quoted in shell commands:\n\n**Correct:** `python \"/path/with spaces/script.py\"`\n**Wrong:** `python /path/with spaces/script.py`\n\nThis is especially important on Windows and macOS where directory names often contain spaces (e.g., \"My Documents\", \"Program Files\").",
+    "category": "tools",
+    "tags": ["bash", "paths", "quoting", "cross-platform"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 80
+  },
+  {
+    "id": "tool-007",
+    "title": "Use WebSearch for current information beyond training cutoff",
+    "description": "When you need up-to-date information about APIs, libraries, or events, use WebSearch.",
+    "body": "Claude's training data has a cutoff date. For questions about:\n\n- Latest library versions or API changes\n- Current documentation\n- Recent announcements or releases\n- Pricing or availability\n\nUse the WebSearch tool to get current information rather than relying on potentially outdated training data.",
+    "category": "tools",
+    "tags": ["web-search", "current-info", "apis"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 75
+  },
+  {
+    "id": "tool-008",
+    "title": "Avoid interactive shell commands",
+    "description": "Never use interactive flags like -i with git or other commands, as Claude Code cannot handle interactive prompts.",
+    "body": "The Bash tool does not support interactive input. Avoid:\n\n- `git rebase -i` (use non-interactive rebase instead)\n- `git add -i` (add specific files by name)\n- `npm init` without `-y` flag\n- Any command that waits for user input\n\nAlways use non-interactive alternatives or pass all required arguments upfront.",
+    "category": "tools",
+    "tags": ["bash", "interactive", "limitations"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 88
+  },
+  {
+    "id": "tool-009",
+    "title": "Use MCP servers for external service integrations",
+    "description": "Configure MCP (Model Context Protocol) servers to connect Claude Code with external tools and services.",
+    "body": "MCP servers extend Claude Code's capabilities by connecting to external services like:\n\n- Database management tools\n- Cloud provider CLIs\n- Project management tools (Linear, Jira)\n- Communication platforms (Slack)\n\nConfigure MCP servers in your project's `.claude/settings.json` or global settings to make these integrations available.",
+    "category": "tools",
+    "tags": ["mcp", "integrations", "external-services"],
+    "source": { "type": "anthropic-docs", "name": "Claude Code Docs" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 82
+  },
+  {
+    "id": "tool-010",
+    "title": "Set appropriate timeouts for long-running commands",
+    "description": "Use the timeout parameter for Bash commands that may take longer than the default 2-minute limit.",
+    "body": "The Bash tool has a default 2-minute timeout. For commands that take longer (builds, large test suites, installations), set an explicit timeout:\n\n```\ntimeout: 300000  // 5 minutes\n```\n\nThe maximum timeout is 600000ms (10 minutes). For truly long-running processes, use `run_in_background: true`.",
+    "category": "tools",
+    "tags": ["bash", "timeout", "long-running"],
+    "source": { "type": "manual", "name": "Community Best Practice" },
+    "dateAdded": "2025-05-01",
+    "dateLastVerified": "2025-05-01",
+    "relevanceScore": 78
+  }
+]

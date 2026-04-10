@@ -1,0 +1,68 @@
+[
+  {
+    "id": "gen-001",
+    "name": "File should not be empty",
+    "description": "Configuration files should have meaningful content.",
+    "targets": ["any"],
+    "severity": "error",
+    "checkType": "min-line-count",
+    "params": { "min": 1 },
+    "suggestion": "Add content to this file. An empty configuration provides no value.",
+    "enabled": true
+  },
+  {
+    "id": "gen-002",
+    "name": "File should not contain trailing whitespace issues",
+    "description": "Files should not have excessive blank lines that waste context.",
+    "targets": ["claude-md", "skill-md"],
+    "severity": "info",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "\\n{4,}" },
+    "suggestion": "Remove excessive blank lines. Use at most 2 consecutive blank lines.",
+    "enabled": true
+  },
+  {
+    "id": "gen-003",
+    "name": "Markdown should use consistent heading levels",
+    "description": "Markdown files should not skip heading levels (e.g., # to ###).",
+    "targets": ["claude-md", "skill-md"],
+    "severity": "info",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "^#\\s.*\\n(?:(?!##)[^#])*^###" },
+    "suggestion": "Use consistent heading levels. Don't skip from # to ### without ## in between.",
+    "enabled": true
+  },
+  {
+    "id": "gen-004",
+    "name": "Should not reference deprecated features",
+    "description": "Files should not reference deprecated Claude Code features.",
+    "targets": ["any"],
+    "severity": "warning",
+    "checkType": "pattern-absent",
+    "params": { "pattern": "(\\.clauderc|claude\\.config\\.js|ANTHROPIC_API_KEY)" },
+    "suggestion": "Remove references to deprecated features. Use current configuration methods.",
+    "enabled": true
+  },
+  {
+    "id": "gen-005",
+    "name": "Should use proper markdown formatting",
+    "description": "Markdown files should use proper formatting for readability.",
+    "targets": ["claude-md", "skill-md"],
+    "severity": "info",
+    "checkType": "pattern-present",
+    "params": { "pattern": "^#{1,3}\\s" },
+    "suggestion": "Use markdown headings (## Section) to organize your file into clear sections.",
+    "enabled": true
+  },
+  {
+    "id": "gen-006",
+    "name": "Should not use very long lines",
+    "description": "Lines over 500 characters are hard to read and may indicate data not meant for context files.",
+    "targets": ["claude-md", "skill-md"],
+    "severity": "info",
+    "checkType": "custom-regex",
+    "params": { "pattern": "^.{500,}$", "flags": "m", "shouldMatch": false },
+    "suggestion": "Break up very long lines (>500 chars). This may indicate pasted data that should be in a separate file.",
+    "enabled": true
+  }
+]
